@@ -34,7 +34,7 @@ function stopMusic() {
 $("soundToggle").addEventListener("click",()=>musicOn?stopMusic():startMusic());
 
 // Вставь сюда URL веб-приложения Google Apps Script после публикации.
-const GOOGLE_SCRIPT_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyEk10YIAZscB6ce0nZ4n4rrC-pWfq31C7vGTJZzQAVFLQhjgHB6ctyHV_i9EL-p0N/exec";
 
 async function logChoice(choice, detail="") {
   const event = {choice, detail, page:"Danya Premium", createdAt:new Date().toISOString()};
