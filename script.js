@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
 let audioContext = null, musicOn = false, musicTimer = null, musicStarted = false;
+const activeOscillators = new Set();
+let musicStartToken = 0;
 let snowFrame = 0, fireworkFrame = 0, fireworkParticles = [];
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyEk10YIAZscB6ce0nZ4n4rrC-pWfq31C7vGTJZzQAVFLQhjgHB6ctyHV_i9EL-p0N/exec";
 
@@ -22,6 +24,8 @@ function tone(freq, when, duration, volume=.045, type="sine") {
   gain.gain.exponentialRampToValueAtTime(volume,when+.025);
   gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
   osc.connect(gain);gain.connect(audioContext.destination);
+  activeOscillators.add(osc);
+  osc.addEventListener("ended",()=>activeOscillators.delete(osc),{once:true});
   osc.start(when);osc.stop(when+duration+.03);
 }
 function playJinglePhrase(){
@@ -37,19 +41,27 @@ function playJinglePhrase(){
   musicTimer=setTimeout(playJinglePhrase,total+500);
 }
 async function startMusic(){
+  if(musicOn)return;
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   if(!AudioCtx){$("soundLabel").textContent="Звук недоступен";return;}
+  const token=++musicStartToken;
   try{
     audioContext=audioContext||new AudioCtx();
     await audioContext.resume();
+    if(token!==musicStartToken)return;
+    // На всякий случай завершаем все старые ноты перед новым запуском.
+    activeOscillators.forEach(osc=>{try{osc.stop();}catch(e){}});
+    activeOscillators.clear();
     musicOn=true;musicStarted=true;
     $("soundLabel").textContent="Jingle Bells ♪";
     $("soundToggle").setAttribute("aria-label","Выключить музыку");
     clearTimeout(musicTimer);playJinglePhrase();
-  }catch(error){$("soundLabel").textContent="Нажми для музыки";}
+  }catch(error){if(token===musicStartToken)$("soundLabel").textContent="Нажми для музыки";}
 }
 function stopMusic(){
-  musicOn=false;clearTimeout(musicTimer);
+  musicOn=false;musicStartToken++;clearTimeout(musicTimer);musicTimer=null;
+  activeOscillators.forEach(osc=>{try{osc.stop();}catch(e){}});
+  activeOscillators.clear();
   if(audioContext&&audioContext.state==="running")audioContext.suspend();
   $("soundLabel").textContent="Музыка выкл.";
   $("soundToggle").setAttribute("aria-label","Включить музыку");
@@ -128,12 +140,11 @@ function showSuccess(){
   $("successScreen").hidden=false;
   document.body.style.overflow="hidden";
   launchConfetti();fireworks();
-  if(musicOn){clearTimeout(musicTimer);playJinglePhrase();}
 }
-$("yesBtn").addEventListener("click",async()=>{await logChoice("yes","Нажала «Да, продлеваем!»");showSuccess();});
-$("thinkBtn").addEventListener("click",async()=>{await logChoice("think","Нажала «Мне нужно подумать»");showModal();});
-$("modalYes").addEventListener("click",async()=>{await logChoice("yes_after_prompt","Согласилась после шуточного окна");showSuccess();});
-$("stillThink").addEventListener("click",async()=>{await logChoice("still_thinking","После окна решила пока подумать");hideModal();});
+$("yesBtn").addEventListener("click",()=>{showSuccess();void logChoice("yes","Нажала «Да, продлеваем!»");});
+$("thinkBtn").addEventListener("click",()=>{showModal();void logChoice("think","Нажала «Мне нужно подумать»");});
+$("modalYes").addEventListener("click",()=>{showSuccess();void logChoice("yes_after_prompt","Согласилась после шуточного окна");});
+$("stillThink").addEventListener("click",()=>{hideModal();void logChoice("still_thinking","После окна решила пока подумать");});
 $("closeModal").addEventListener("click",hideModal);
 $("thinkModal").addEventListener("click",(e)=>{if(e.target===$("thinkModal"))hideModal();});
 document.addEventListener("keydown",(e)=>{if(e.key==="Escape")hideModal();});
