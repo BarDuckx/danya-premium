@@ -43,15 +43,16 @@ async function logChoice(choice, detail="") {
     return false;
   }
   try {
-    // Apps Script отвечает редиректом, поэтому используем no-cors и простой текстовый POST.
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method:"POST",
+    // GET с параметрами не вызывает CORS preflight; Apps Script принимает его через doGet.
+    const params = new URLSearchParams(event);
+    await fetch(`${GOOGLE_SCRIPT_URL}?${params.toString()}`, {
+      method:"GET",
       mode:"no-cors",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify(event)
+      cache:"no-store"
     });
     return true;
   } catch (error) {
+    console.error("Не удалось отправить событие в Google Sheets:", error);
     saveLocalEvent(event);
     return false;
   }
