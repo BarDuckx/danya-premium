@@ -33,21 +33,34 @@ function stopMusic() {
 }
 $("soundToggle").addEventListener("click",()=>musicOn?stopMusic():startMusic());
 
+// Вставь сюда URL веб-приложения Google Apps Script после публикации.
+const GOOGLE_SCRIPT_URL = "PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
 async function logChoice(choice, detail="") {
   const event = {choice, detail, page:"Danya Premium", createdAt:new Date().toISOString()};
-  try {
-    const response = await fetch("/api/log", {
-      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(event)
-    });
-    if (!response.ok) throw new Error("Log endpoint unavailable");
-    return true;
-  } catch (error) {
-    // Offline fallback: remains on this device only, not visible to Dania remotely.
-    const key="danyaPremiumLocalLog";
-    const current=JSON.parse(localStorage.getItem(key)||"[]");
-    current.push(event); localStorage.setItem(key,JSON.stringify(current));
+  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+    saveLocalEvent(event);
     return false;
   }
+  try {
+    // Apps Script отвечает редиректом, поэтому используем no-cors и простой текстовый POST.
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(event)
+    });
+    return true;
+  } catch (error) {
+    saveLocalEvent(event);
+    return false;
+  }
+}
+function saveLocalEvent(event) {
+  const key="danyaPremiumLocalLog";
+  const current=JSON.parse(localStorage.getItem(key)||"[]");
+  current.push(event);
+  localStorage.setItem(key,JSON.stringify(current));
 }
 function showModal(){ $("thinkModal").hidden=false; $("closeModal").focus(); }
 function hideModal(){ $("thinkModal").hidden=true; }
