@@ -13,15 +13,18 @@
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Danya Premium — наверх"><span class="brand-mark">D</span><span>DANYA <b>PREMIUM</b><sup>™</sup></span></a>
-    <div class="top-right"><span class="live-dot"></span><span>SYSTEM ONLINE</span><button class="sound-toggle" id="soundToggle" aria-label="Включить музыку" title="Музыка">♫ <span id="soundLabel">Музыка выкл.</span></button></div>
+    <div class="top-right"><span class="live-dot"></span><span>SYSTEM ONLINE</span><button class="sound-toggle" id="soundToggle" aria-label="Выключить музыку" title="Включить или выключить Jingle Bells">♫ <span id="soundLabel">Jingle Bells</span></button></div>
   </header>
   <main id="top">
     <section class="hero section">
       <div class="eyebrow"><span>✦</span> NEW YEAR SPECIAL OFFER · 2027</div>
       <div class="hero-copy">
         <p class="salute">Уважаемая пользовательница, Аля!</p>
+        <div class="hero-sticker" aria-label="Новогоднее настроение">✦ NEW YEAR MODE <span>2027</span></div>
         <h1>Общение — это серьёзно.<br><em>Особенно с Даней.</em></h1>
         <p class="lead">Пробный период подходит к концу. Но прежде чем система автоматически начнёт скучать, предлагаем рассмотреть одно весьма перспективное предложение.</p>
         <a class="primary-btn" href="#plan">Ознакомиться с предложением <span>↓</span></a>
@@ -87,16 +90,22 @@
     </div>
   </div>
   <div class="success-screen" id="successScreen" hidden>
+    <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
     <div class="success-confetti" aria-hidden="true"></div>
     <div class="success-content">
-      <div class="success-icon">✦</div>
+      <div class="success-kicker">A VERY SPECIAL ANNOUNCEMENT</div>
+      <div class="success-sparkle sparkle-one">✦</div><div class="success-sparkle sparkle-two">✧</div>
+      <div class="success-icon"><span>✦</span></div>
+      <div class="success-ribbon">OFFICIALLY APPROVED · 2027</div>
       <div class="section-kicker">SUBSCRIPTION RENEWED</div>
       <h1>Аля,<br><em>поздравляем!</em></h1>
       <p class="success-lead">Ваша подписка Danya Premium успешно продлена.</p>
+      <p class="success-sublead">И это, пожалуй, лучший апгрейд наступающего года.</p>
       <div class="success-details"><span>ТАРИФ <b>Premium 2027</b></span><span>СТОИМОСТЬ <b>0 ₽</b></span><span>СРОК <b>Следующий год</b></span></div>
       <p>А если серьёзно — я рад, что мы познакомились, и буду рад продолжить наше общение в новом году.</p>
-      <p class="signature">С наступающим Новым годом! 🥂<br><b>Даня</b><small>Основатель, разработчик и единственный сотрудник Danya Premium™</small></p>
-      <button class="secondary-btn" id="backBtn">Вернуться на сайт</button>
+      <div class="new-year-wish"><span>✧</span><p>Пусть в 2027 будет больше поводов улыбаться, неожиданных приятностей и моментов, которые захочется запомнить.</p><span>✧</span></div>
+      <p class="signature">С Новым годом, Аля! 🥂<br><b>Даня</b><small>Основатель, разработчик и единственный сотрудник Danya Premium™</small></p>
+      <div class="final-actions"><button class="primary-btn" id="finalReplay">Ещё немного волшебства ✨</button><button class="secondary-btn" id="backBtn">Вернуться на сайт</button></div>
     </div>
   </div>
   <script src="/script.js"></script>
