@@ -1,29 +1,35 @@
-# Danya Premium™ — Vercel
+# Danya Premium™ — Vercel + Google Sheets
 
-Mobile-first one-page playful subscription landing page. Static frontend + optional Vercel Function for choice logs.
+Mobile-first one-page landing page. Choice events are sent to a Google Sheet through a Google Apps Script web app. No paid Redis database is required.
 
-## Deploy
-1. Upload this folder to a GitHub repository.
-2. Import the repository in Vercel; framework preset can be **Other**.
-3. For remote choice logs, create an Upstash Redis database and connect it to the Vercel project (or add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in Project → Settings → Environment Variables).
-4. Redeploy after adding the variables.
-5. Open the deployed URL on your phone.
+## 1. Deploy the website
+1. Import this repository into Vercel.
+2. Keep Framework Preset set to **Other**.
+3. Deploy the project.
 
-Without Upstash configuration, the page still works, but choice events are stored only in that visitor's browser localStorage and are not remotely visible to Danya.
+## 2. Connect Google Sheets (free)
+1. Create a Google spreadsheet, for example **Danya Premium — логи**.
+2. In the spreadsheet, open **Extensions → Apps Script**.
+3. Replace the contents of `Code.gs` with the code from `google-apps-script/Code.gs` in this repository.
+4. Save the Apps Script project.
+5. Click **Deploy → New deployment**.
+6. Select type **Web app**.
+7. Set **Execute as: Me** and **Who has access: Anyone**. This is required so the public website can submit a choice without asking the visitor to sign in.
+8. Click Deploy and authorize the script. Copy the Web app URL ending in `/exec`.
+9. In `script.js`, replace `PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE` with that URL and commit the change to GitHub.
+10. Vercel will redeploy automatically after the commit.
 
-## View logs
-In the Upstash Redis console, open the database's data browser and inspect the list key:
-`danya-premium:choices`
+## 3. View the logs
+Open the Google spreadsheet. The script creates a tab named **Логи** after the first valid event. Each row contains timestamp, choice, short description, and page name.
 
-Newest events are at the start. Values are JSON objects with `choice`, `detail`, `page`, and `createdAt`.
-Possible choice values:
-- `yes`
-- `think`
-- `yes_after_prompt`
-- `still_thinking`
-
-## Music
-The page creates a small original synthesized festive melody using the Web Audio API. Browsers require a user gesture, so Alya must tap the music control to start it. No audio file or external music service is used.
+Choice values:
+- `yes` — visitor chose “Да, продлеваем!”
+- `think` — visitor chose “Мне нужно подумать”
+- `yes_after_prompt` — visitor accepted after the humorous prompt
+- `still_thinking` — visitor chose to keep thinking
 
 ## Privacy
-The page visibly tells the visitor that the selected option is sent to the site creator. The log stores only the button choice and timestamp, not name, email, or message content.
+The log stores only the selected button, a short description, page name, and timestamp. It does not collect the visitor's name, email, IP address, or message content. The page tells the visitor that the selected option is sent to the site creator.
+
+## Music
+The page creates an original synthesized festive melody using the Web Audio API. The visitor must tap the music control to start it.
