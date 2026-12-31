@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Специальное новогоднее предложение Danya Premium">
+  <title>Danya Premium™ — New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Danya Premium — наверх"><span class="brand-mark">D</span><span>DANYA <b>PREMIUM</b><sup>™</sup></span></a>
+    <div class="top-right"><span class="live-dot"></span><span>SYSTEM ONLINE</span><button class="sound-toggle" id="soundToggle" aria-label="Включить музыку" title="Музыка">♫ <span id="soundLabel">Музыка выкл.</span></button></div>
+  </header>
+  <main id="top">
+    <section class="hero section">
+      <div class="eyebrow"><span>✦</span> NEW YEAR SPECIAL OFFER · 2027</div>
+      <div class="hero-copy">
+        <p class="salute">Уважаемая пользовательница, Аля!</p>
+        <h1>Общение — это серьёзно.<br><em>Особенно с Даней.</em></h1>
+        <p class="lead">Пробный период подходит к концу. Но прежде чем система автоматически начнёт скучать, предлагаем рассмотреть одно весьма перспективное предложение.</p>
+        <a class="primary-btn" href="#plan">Ознакомиться с предложением <span>↓</span></a>
+      </div>
+      <div class="hero-foot"><span>CONFIDENTIAL · FOR ALYA ONLY</span><span>EST. 2026</span></div>
+    </section>
+    <section class="section plan-section" id="plan">
+      <div class="section-kicker">01 / ПРЕДЛОЖЕНИЕ</div>
+      <h2>Встречайте ваш новый<br><em>тарифный план.</em></h2>
+      <div class="plan-card">
+        <div class="plan-head"><div><div class="plan-label">THE ONE AND ONLY PLAN</div><h3>Danya Premium</h3></div><div class="crown">♛</div></div>
+        <div class="price">0 ₽ <small>/ год</small></div>
+        <div class="plan-tag">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</div>
+        <div class="features">
+          <div><i>✓</i> Неограниченное количество сообщений (в разумных пределах)</div>
+          <div><i>✓</i> Регулярные порции юмора и сомнительных шуток</div>
+          <div><i>✓</i> Спонтанные сообщения без предварительной записи</div>
+          <div><i>✓</i> Обмен историями, впечатлениями и мемами</div>
+          <div><i>✓</i> Возможность совместных прогулок и других мероприятий</div>
+          <div><i>✓</i> Техническая поддержка лично от Дани</div>
+        </div>
+        <div class="fineprint">* Некоторые функции могут находиться в стадии разработки. Администрация обещает постараться.</div>
+      </div>
+      <p class="aside-note">Внимание: подписка не гарантирует идеального чувства юмора, но Даня искренне намерен над этим работать.</p>
+    </section>
+    <section class="section stats-section">
+      <div class="section-kicker">02 / ВНУТРЕННЯЯ АНАЛИТИКА</div>
+      <h2>Немного занимательной<br><em>статистики.</em></h2>
+      <p class="section-intro">По результатам исследования, проведённого единственным сотрудником компании.</p>
+      <div class="stats-grid">
+        <article class="stat"><span class="stat-icon">↗</span><strong>99,9%</strong><span>Заинтересованность Дани</span></article>
+        <article class="stat"><span class="stat-icon">♡</span><strong>Да</strong><span>Желание продолжить общение</span></article>
+        <article class="stat"><span class="stat-icon">∞</span><strong>∞</strong><span>Потенциальное количество шуток</span></article>
+        <article class="stat"><span class="stat-icon">2027</span><strong>?</strong><span>Количество приятных сюрпризов</span></article>
+      </div>
+      <p class="disclaimer">* Статистика не прошла независимую проверку. Зато прошла проверку Даней.</p>
+    </section>
+    <section class="section decision-section" id="decision">
+      <div class="section-kicker">03 / ВАЖНОЕ РЕШЕНИЕ</div>
+      <div class="decision-orb">✦</div>
+      <h2>Ну что, Аля?<br><em>Продлеваем?</em></h2>
+      <p class="decision-copy">Если серьёзно, мне приятно с тобой общаться. Я был бы рад продолжить знакомство и узнать тебя получше в новом году. Но решение, конечно, за тобой.</p>
+      <div class="decision-actions">
+        <button class="primary-btn big" id="yesBtn">Да, продлеваем! <span>→</span></button>
+        <button class="secondary-btn" id="thinkBtn">Мне нужно подумать</button>
+      </div>
+      <p class="privacy-note">Небольшое примечание: выбранный вариант будет отправлен создателю сайта — исключительно чтобы Даня знал, как прошла его презентация.</p>
+    </section>
+  </main>
+  <footer><span>DANYA PREMIUM™</span><span>Сделано с сомнительно высоким уровнем серьёзности.</span><span>© 2026–2027</span></footer>
+  <div class="modal-backdrop" id="thinkModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Закрыть">×</button>
+      <div class="modal-symbol">🤨</div>
+      <div class="section-kicker">ЗАЯВКА № AL-2027</div>
+      <h2 id="modalTitle">Так, минуточку…</h2>
+      <p>Система обнаружила, что Аля нажала «Мне нужно подумать». Запрос уже передан генеральному директору.</p>
+      <div class="director-reply"><span>ОТВЕТ ГЕНЕРАЛЬНОГО ДИРЕКТОРА</span><p>«Я, конечно, уважаю взвешенные решения… Но вдруг я всё-таки неплохой вариант? 🙃»</p></div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="modalYes">Ладно, убедила система</button>
+        <button class="text-btn" id="stillThink">Нет, я правда подумаю</button>
+      </div>
+    </div>
+  </div>
+  <div class="success-screen" id="successScreen" hidden>
+    <div class="success-confetti" aria-hidden="true"></div>
+    <div class="success-content">
+      <div class="success-icon">✦</div>
+      <div class="section-kicker">SUBSCRIPTION RENEWED</div>
+      <h1>Аля,<br><em>поздравляем!</em></h1>
+      <p class="success-lead">Ваша подписка Danya Premium успешно продлена.</p>
+      <div class="success-details"><span>ТАРИФ <b>Premium 2027</b></span><span>СТОИМОСТЬ <b>0 ₽</b></span><span>СРОК <b>Следующий год</b></span></div>
+      <p>А если серьёзно — я рад, что мы познакомились, и буду рад продолжить наше общение в новом году.</p>
+      <p class="signature">С наступающим Новым годом! 🥂<br><b>Даня</b><small>Основатель, разработчик и единственный сотрудник Danya Premium™</small></p>
+      <button class="secondary-btn" id="backBtn">Вернуться на сайт</button>
+    </div>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
