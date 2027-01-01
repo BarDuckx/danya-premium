@@ -39,3 +39,100 @@
   .character.at-window,.scene.scene-window .character{bottom:10%}
   .character.at-tea,.character.at-flowers,.character.at-books,.character.at-guitar,.character.at-suitcase{bottom:9%}
 }
+
+/* Mobile portrait: full-width 16:9 scene at the top, dialogue UI below it. */
+@media(max-width:700px) and (orientation:portrait){
+  .game-screen{background:#241813}
+  .scene{
+    inset:0 auto auto 0;
+    width:100%;
+    height:56.25vw;
+    bottom:auto;
+    overflow:hidden;
+  }
+  .scene-art{
+    width:100%;
+    height:100%;
+    object-fit:fill;
+  }
+  .hud{height:52px;padding:0 10px}
+  .hud-brand{font-size:14px}
+  .hud-brand span{font-size:18px}
+  .hud-button{width:34px;height:34px;font-size:16px}
+  .scene-menu{top:59px;gap:4px;padding:4px}
+  .menu-pill{padding:6px 10px;font-size:10px}
+  .scene-location{top:101px;left:10px;font-size:8px}
+  .character{
+    width:clamp(88px,25vw,138px);
+    bottom:7%;
+  }
+  .character.at-window,.scene.scene-window .character{bottom:7%}
+  .character.at-tea,.character.at-flowers,.character.at-books,
+  .character.at-guitar,.character.at-suitcase{bottom:6%}
+  .scene-hotspot{padding:6px 9px;font-size:9px}
+  .hotspot-window{right:6%;top:33%}
+  .hotspot-tea{right:17%;bottom:32%}
+  .hotspot-books{left:39%;top:39%}
+  .hotspot-flowers{right:22%;top:49%}
+  .hotspot-guitar{left:24%;bottom:21%}
+  .hotspot-suitcase{left:40%;bottom:15%}
+  .choice-layer{
+    top:calc(56.25vw + 43px);
+    bottom:auto;
+    left:7px;
+    right:7px;
+    width:auto;
+    max-height:min(105px,16vh);
+    overflow-y:auto;
+    transform:none;
+    gap:6px;
+    justify-content:center;
+    align-content:center;
+    padding:2px;
+  }
+  .choice-bubble{font-size:11px;padding:8px 11px}
+  .return-room{
+    top:calc(56.25vw + 5px);
+    bottom:auto;
+    left:8px;
+    right:auto;
+    padding:7px 10px;
+    font-size:10px;
+  }
+  .subtitle-area{
+    top:calc(56.25vw + 158px);
+    bottom:0;
+    left:0;
+    right:0;
+    height:auto;
+    min-height:0;
+    align-items:flex-end;
+    padding:0 7px max(8px,env(safe-area-inset-bottom));
+    background:transparent;
+  }
+  .subtitle-card{
+    width:100%;
+    min-height:132px;
+    padding:11px 13px 9px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-radius:12px;
+    backdrop-filter:blur(8px);
+  }
+  .speaker-line{font-size:9px;margin-bottom:6px}
+  .speaker-line span:last-child{font-size:8px}
+  .subtitle-card p{font-size:14px;line-height:1.4;min-height:2.8em}
+  .subtitle-bottom{margin-top:5px}
+  .subtitle-hint{font-size:9px}
+  .next-line{width:27px;height:27px}
+  .game-toast{top:calc(56.25vw + 12px)}
+}
+@media(max-width:380px) and (orientation:portrait){
+  .scene-menu{top:57px}
+  .menu-pill{padding:6px 8px;font-size:9px}
+  .choice-layer{max-height:15vh;gap:4px}
+  .choice-bubble{font-size:10px;padding:7px 9px}
+  .subtitle-card{min-height:124px;padding:9px 11px}
+  .subtitle-card p{font-size:13px}
+}
