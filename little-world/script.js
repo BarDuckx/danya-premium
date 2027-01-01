@@ -31,6 +31,7 @@ function choose(action){
   if(action==="window"){setScene("window");moveCharacter("window");setLine("window");return;}
   if(action==="windowView"){setLine("windowView");return;}
   if(action==="windowStay"){setLine("windowStay");return;}
+  if(action==="rain"){const sc=$("scene");sc.classList.add("rainy");$("subtitleText").textContent="За окном начинается тихий дождь. Кажется, теперь самое время остаться дома, устроиться поудобнее и заварить чай.";renderChoices([["Приготовить чай","tea"],["Послушать дождь","windowStay"],["Вернуться","room"]]);return;}
   if(action==="garden"){setScene("garden");setLine("garden");return;}
   if(action==="gardenWalk"){setLine("gardenWalk");return;}
   if(action==="cafe"){setScene("cafe");setLine("cafe");return;}
