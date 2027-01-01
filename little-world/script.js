@@ -59,7 +59,34 @@ function choose(action){
 function renderGuitarChoices(){renderChoices([["Струна 1","string1"],["Струна 2","string2"],["Струна 3","string3"],["Струна 4","string4"],["Струна 5","string5"],["Струна 6","string6"],["Назад","room"]]);}
 function renderTuneChoices(){renderChoices([["Ми","string1"],["Соль","string4"],["Си","string5"],["Начать заново","guitarTune"],["Назад","room"]]);}
 function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;state.audio=state.audio||new AC();if(state.audio.state==="suspended")state.audio.resume();return state.audio;}
-function pluckString(n){if(!state.sound)return;const ctx=ensureAudio();if(!ctx)return;const freqs=[82.41,110,146.83,196,246.94,329.63];const freq=freqs[n-1]||196;const period=Math.max(2,Math.floor(ctx.sampleRate/freq));const buffer=ctx.createBuffer(1,period,ctx.sampleRate);const data=buffer.getChannelData(0);for(let i=0;i<period;i++)data[i]=(Math.random()*2-1)*(0.65+0.35*Math.random());const source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;const damping=ctx.createBiquadFilter();damping.type="lowpass";damping.frequency.value=1050;damping.Q.value=.25;const delay=ctx.createDelay(.05);delay.delayTime.value=1/freq;const feedback=ctx.createGain();feedback.gain.value=.72;const body=ctx.createBiquadFilter();body.type="peaking";body.frequency.value=180;body.Q.value=.7;body.gain.value=1;const envelope=ctx.createGain();const now=ctx.currentTime;envelope.gain.setValueAtTime(.0001,now);envelope.gain.exponentialRampToValueAtTime(.075,now+.012);envelope.gain.exponentialRampToValueAtTime(.0001,now+.85);feedback.gain.setValueAtTime(.72,now);feedback.gain.setTargetAtTime(.01,now+.45,.07);source.connect(damping);damping.connect(delay);delay.connect(feedback);feedback.connect(damping);delay.connect(body);body.connect(envelope);envelope.connect(ctx.destination);source.start(now);source.stop(now+.9);setTimeout(()=>{try{source.disconnect();damping.disconnect();delay.disconnect();feedback.disconnect();body.disconnect();envelope.disconnect();}catch(e){}},1100);}
+function pluckString(n){
+  if(!state.sound)return;
+  const ctx=ensureAudio();
+  if(!ctx)return;
+  // Никаких delay/feedback/loop: одна тихая нота с коротким затуханием.
+  const freqs=[82.41,110,146.83,196,246.94,329.63];
+  const freq=freqs[n-1]||196;
+  const now=ctx.currentTime;
+  const osc=ctx.createOscillator();
+  const filter=ctx.createBiquadFilter();
+  const envelope=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(freq,now);
+  filter.type="lowpass";
+  filter.frequency.setValueAtTime(520,now);
+  filter.Q.setValueAtTime(.15,now);
+  envelope.gain.setValueAtTime(.0001,now);
+  envelope.gain.exponentialRampToValueAtTime(.022,now+.012);
+  envelope.gain.exponentialRampToValueAtTime(.0001,now+.24);
+  osc.connect(filter);
+  filter.connect(envelope);
+  envelope.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now+.26);
+  osc.onended=()=>{
+    try{osc.disconnect();filter.disconnect();envelope.disconnect();}catch(e){}
+  };
+}
 function playTone(freq,duration=.18){if(!state.sound)return;const ctx=ensureAudio();if(!ctx)return;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="triangle";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.06,ctx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration+.02);}
 function playCup(){playTone(560,.12);setTimeout(()=>playTone(720,.1),130);}
 function openGift(){ $("gameScreen").hidden=true;$("giftScene").hidden=false;}
