@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a3024">
+  <meta name="description" content="Небольшой уютный мир, собранный специально для тебя.">
+  <title>Маленький мир 🌼</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" aria-label="Маленький мир"><span class="wordmark-flower">✿</span> маленький мир</a>
+    <div class="top-actions">
+      <span class="discover-count" id="discoverCount">Найдено: 0 / 6</span>
+      <button class="icon-button" id="soundToggle" type="button" aria-label="Включить звуки" title="Звуки">♫</button>
+      <button class="gift-button" id="giftButton" type="button">Подарок <span>✧</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome-screen" id="welcomeScreen">
+      <div class="welcome-card">
+        <div class="welcome-flower flower-a">✿</div><div class="welcome-flower flower-b">✿</div>
+        <p class="eyebrow">ОДНА МАЛЕНЬКАЯ ВСЕЛЕННАЯ</p>
+        <h1>Добро пожаловать<br>в <em>маленький мир.</em></h1>
+        <p class="welcome-copy">Здесь можно никуда не спешить, заварить что-нибудь вкусное, послушать музыку и найти несколько маленьких сюрпризов.</p>
+        <button class="main-button" id="enterButton" type="button">Заглянуть внутрь <span>→</span></button>
+        <p class="welcome-note">P.S. Никаких правил. Просто исследуй 🌼</p>
+      </div>
+    </section>
+
+    <section class="world-screen" id="worldScreen" hidden>
+      <div class="world-heading">
+        <div><p class="eyebrow">ТВОЁ МЕСТО ДЛЯ ПЕРЕДЫШКИ</p><h2>Сегодня можно <em>не спешить.</em></h2></div>
+        <p class="world-hint"><span class="hint-dot"></span> Нажимай на предметы — они не просто для красоты</p>
+      </div>
+      <div class="room-frame" id="roomFrame">
+        <svg class="room-art" viewBox="0 0 1200 720" role="img" aria-label="Уютная нарисованная комната с окном, столом, цветами, проигрывателем, гитарой и чемоданом" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f2dfc4"/><stop offset="1" stop-color="#dfc19e"/></linearGradient>
+            <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b8875f"/><stop offset="1" stop-color="#80563e"/></linearGradient>
+            <linearGradient id="windowGlow" x2="0" y2="1"><stop stop-color="#f7e6bd"/><stop offset="1" stop-color="#d8b27e"/></linearGradient>
+            <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9b6949"/><stop offset="1" stop-color="#68432f"/></linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+          </defs>
+          <rect width="1200" height="720" fill="url(#wall)"/>
+          <path d="M0 0H1200V525H0Z" fill="#ead5b8"/>
+          <path d="M0 525H1200V720H0Z" fill="url(#floor)"/>
+          <path d="M0 525H1200" stroke="#a77a57" stroke-width="8"/>
+          <path d="M0 560L1200 680M0 640L720 720M380 525L220 720M850 525L1000 720" stroke="#704b37" stroke-opacity=".22" stroke-width="4"/>
+          <ellipse cx="600" cy="650" rx="440" ry="38" fill="#4a3024" opacity=".22" filter="url(#softShadow)"/>
+          <!-- framed print -->
+          <rect x="83" y="95" width="172" height="210" rx="5" fill="#805b42" opacity=".25"/>
+          <rect x="92" y="83" width="160" height="210" rx="3" fill="#f7ead5" stroke="#8e694e" stroke-width="9"/>
+          <rect x="108" y="99" width="128" height="178" fill="#d9c4a4"/>
+          <path d="M120 239Q155 184 177 218T224 202V266H120Z" fill="#9d9872"/>
+          <path d="M126 238Q165 198 180 218T224 198" fill="none" stroke="#718064" stroke-width="4"/>
+          <g fill="#fff7e8"><circle cx="155" cy="153" r="13"/><circle cx="177" cy="153" r="13"/><circle cx="166" cy="136" r="13"/><circle cx="166" cy="170" r="13"/></g><circle cx="166" cy="153" r="7" fill="#d7a94d"/>
+          <!-- window -->
+          <rect x="760" y="65" width="340" height="310" rx="7" fill="#815b40" opacity=".2"/>
+          <rect x="748" y="53" width="340" height="310" rx="4" fill="#f8ead2" stroke="#986c4c" stroke-width="13"/>
+          <rect x="766" y="71" width="304" height="274" fill="url(#windowGlow)"/>
+          <circle cx="1000" cy="126" r="38" fill="#fff0bd" opacity=".9"/>
+          <path d="M766 275Q830 225 887 264T1000 245T1070 260V345H766Z" fill="#9b9b77"/>
+          <path d="M766 304Q850 262 925 296T1070 280V345H766Z" fill="#7f8a69"/>
+          <path d="M918 71V345M766 211H1070" stroke="#986c4c" stroke-width="13"/>
+          <path d="M737 46Q748 31 764 48L764 375Q748 389 737 373ZM1087 46Q1100 31 1115 48V373Q1100 389 1087 375Z" fill="#b87955"/>
+          <path d="M735 44Q925 8 1118 44" fill="none" stroke="#a76d4b" stroke-width="15"/>
+          <!-- shelf -->
+          <rect x="75" y="355" width="330" height="18" rx="4" fill="#8a5c3f"/>
+          <rect x="92" y="373" width="14" height="110" fill="#8a5c3f"/><rect x="375" y="373" width="14" height="110" fill="#8a5c3f"/>
+          <g stroke="#68462f" stroke-width="3">
+            <rect x="112" y="284" width="43" height="70" rx="3" fill="#a96f54"/><rect x="160" y="270" width="36" height="84" rx="3" fill="#d5b17c"/><rect x="201" y="295" width="48" height="59" rx="3" fill="#78836b"/><rect x="254" y="278" width="38" height="76" rx="3" fill="#9d7a9a"/><rect x="299" y="289" width="49" height="65" rx="3" fill="#d4a36f"/>
+          </g>
+          <g fill="#f0ddbd" opacity=".7"><path d="M122 299h23M122 307h23M170 287h16M170 295h16M211 309h28M264 293h18M309 304h28"/></g>
+          <rect x="75" y="484" width="330" height="13" rx="3" fill="#9b6949"/>
+          <!-- desk -->
+          <ellipse cx="645" cy="545" rx="270" ry="28" fill="#4c3225" opacity=".22" filter="url(#softShadow)"/>
+          <path d="M430 426H850L825 465H455Z" fill="#b17c55" stroke="#704832" stroke-width="5"/>
+          <path d="M455 463L476 624M825 463L802 624" stroke="#704832" stroke-width="20"/>
+          <path d="M475 482H806" stroke="#c28c60" stroke-width="8"/>
+          <!-- lamp -->
+          <path d="M528 422L555 310L610 310L636 422Z" fill="#d4a86e" stroke="#8c6448" stroke-width="5"/>
+          <path d="M550 310Q581 270 615 310Z" fill="#e9c88f" stroke="#8c6448" stroke-width="5"/>
+          <path d="M582 310V280" stroke="#8c6448" stroke-width="6"/>
+          <ellipse cx="582" cy="430" rx="68" ry="10" fill="#f5dba4" opacity=".2"/>
+          <!-- tea -->
+          <ellipse cx="700" cy="426" rx="47" ry="12" fill="#704a34" opacity=".25"/>
+          <path d="M663 378Q668 431 701 431Q734 431 739 378Z" fill="#f5e5ce" stroke="#936d50" stroke-width="5"/>
+          <path d="M738 390Q781 382 767 414Q758 428 739 418" fill="none" stroke="#936d50" stroke-width="7"/>
+          <ellipse cx="701" cy="379" rx="38" ry="9" fill="#6b422d"/>
+          <path d="M684 363Q674 347 690 335M710 363Q724 344 712 327" fill="none" stroke="#fff4dd" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+          <!-- flowers -->
+          <path d="M792 379L792 315M812 381L817 323M773 382L765 330" stroke="#667b50" stroke-width="5"/>
+          <path d="M760 385Q744 354 772 353Q785 369 760 385M810 376Q837 350 842 376Q827 392 810 376" fill="#799065"/>
+          <path d="M755 389H830L820 427H766Z" fill="#d7bca0" stroke="#906b51" stroke-width="4"/>
+          <g fill="#fff9ed" stroke="#d4b98e" stroke-width="1"><circle cx="765" cy="314" r="10"/><circle cx="784" cy="314" r="10"/><circle cx="775" cy="299" r="10"/><circle cx="775" cy="329" r="10"/><circle cx="817" cy="305" r="10"/><circle cx="835" cy="305" r="10"/><circle cx="826" cy="290" r="10"/><circle cx="826" cy="320" r="10"/></g><g fill="#d5a74d"><circle cx="775" cy="314" r="6"/><circle cx="826" cy="305" r="6"/></g>
+          <!-- rug -->
+          <ellipse cx="600" cy="650" rx="360" ry="54" fill="#d4b18a" opacity=".8"/>
+          <ellipse cx="600" cy="650" rx="320" ry="39" fill="none" stroke="#9e7654" stroke-width="3" stroke-dasharray="7 9"/>
+          <!-- guitar -->
+          <path d="M1002 440Q964 430 957 467Q947 505 976 523Q1000 539 1020 511Q1041 482 1022 458Z" fill="#b77b4f" stroke="#71482f" stroke-width="5"/>
+          <path d="M1001 454Q987 463 994 478Q1000 492 1013 481Q1023 468 1010 458Z" fill="#4e3327"/>
+          <path d="M1005 455L1040 329L1059 333L1021 462" fill="#9b6949" stroke="#71482f" stroke-width="5"/>
+          <path d="M1040 330L1054 284L1070 289L1059 334" fill="#8a5b3e" stroke="#71482f" stroke-width="4"/>
+          <path d="M1005 454L1020 483M1009 455L1024 484M1013 456L1028 485" stroke="#f0d7ae" stroke-width="1.5"/>
+          <!-- suitcase -->
+          <rect x="105" y="548" width="185" height="112" rx="13" fill="#9b6849" stroke="#70482f" stroke-width="6"/>
+          <path d="M158 547V528Q158 515 171 515H222Q235 515 235 528V547" fill="none" stroke="#70482f" stroke-width="10"/>
+          <path d="M133 558V650M262 558V650" stroke="#d5a77c" stroke-width="4"/>
+          <rect x="180" y="590" width="38" height="25" rx="4" fill="#d8bd8e"/>
+          <path d="M190 603h18" stroke="#80563e" stroke-width="3"/>
+          <!-- small cat-like cushion -->
+          <ellipse cx="925" cy="618" rx="65" ry="32" fill="#c6a27e"/>
+          <path d="M875 604L885 576L906 596Q925 584 946 596L966 576L976 607" fill="#c6a27e" stroke="#916a4c" stroke-width="4"/>
+          <path d="M900 617h2M947 617h2" stroke="#684632" stroke-width="5" stroke-linecap="round"/>
+          <path d="M919 628Q925 633 931 628" fill="none" stroke="#684632" stroke-width="3"/>
+        </svg>
+        <button class="hotspot spot-books" data-item="books" aria-label="Исследовать книжную полку"><span>Книги</span><i>✧</i></button>
+        <button class="hotspot spot-window" data-item="window" aria-label="Посмотреть в окно"><span>Окно</span><i>✧</i></button>
+        <button class="hotspot spot-tea" data-item="tea" aria-label="Приготовить напиток"><span>Чайная пауза</span><i>✧</i></button>
+        <button class="hotspot spot-flowers" data-item="flowers" aria-label="Посмотреть ромашки"><span>Ромашки</span><i>✧</i></button>
+        <button class="hotspot spot-guitar" data-item="guitar" aria-label="Попробовать гитару"><span>Гитара</span><i>✧</i></button>
+        <button class="hotspot spot-suitcase" data-item="suitcase" aria-label="Открыть чемодан"><span>Куда-то поедем?</span><i>✧</i></button>
+        <div class="room-caption"><span>✿</span> уютное место, где можно задержаться <span>✿</span></div>
+      </div>
+      <div class="mobile-instructions">Подсказка: предметы можно нажимать. Попробуй заглянуть в каждый уголок.</div>
+      <div class="activity-strip">
+        <div><span class="strip-icon">☼</span><span><b>Настроение комнаты</b><small id="moodLabel">Тёплый солнечный день</small></span></div>
+        <button class="small-button" id="moodButton" type="button">Изменить атмосферу</button>
+      </div>
+      <div class="bottom-note">Сделано с теплом, щепоткой юмора и подозрительно большим количеством ромашек.</div>
+    </section>
+  </main>
+
+  <div class="panel-backdrop" id="panelBackdrop" hidden>
+    <section class="interaction-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <button class="panel-close" id="panelClose" type="button" aria-label="Закрыть">×</button>
+      <div class="panel-illustration" id="panelIllustration">✿</div>
+      <p class="eyebrow" id="panelEyebrow">МАЛЕНЬКАЯ НАХОДКА</p>
+      <h2 id="panelTitle">Привет!</h2>
+      <div class="panel-body" id="panelBody"></div>
+      <div class="panel-actions" id="panelActions"></div>
+    </section>
+  </div>
+
+  <div class="gift-backdrop" id="giftBackdrop" hidden>
+    <section class="gift-card" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+      <button class="panel-close" id="giftClose" type="button" aria-label="Закрыть">×</button>
+      <div class="envelope-art">✉</div>
+      <p class="eyebrow">НЕБОЛЬШОЕ ПОСЛАНИЕ</p>
+      <h2 id="giftTitle">Для тебя 🌼</h2>
+      <div class="letter-copy">
+        <p>Я хотел сделать тебе что-нибудь не совсем обычное — не очередную картинку и не стандартное поздравление.</p>
+        <p>Поэтому здесь появился маленький мир, в котором есть немного уюта, музыки, ромашек и деталей, которые напомнили мне о наших разговорах.</p>
+        <p>Надеюсь, он подарит тебе хорошее настроение хотя бы на несколько минут. А если улыбнёшься — значит, всё было не зря :)</p>
+        <p class="letter-sign">От Дани, с теплом ✿</p>
+      </div>
+      <button class="main-button gift-done" id="giftDone" type="button">Вернуться в свой маленький мир</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
