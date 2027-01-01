@@ -1,168 +1,197 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#4a3024">
-  <meta name="description" content="Небольшой уютный мир, собранный специально для тебя.">
-  <title>Маленький мир 🌼</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2b1d18">
+<meta name="description" content="Маленький мир — уютная интерактивная история.">
+<title>Маленький мир 🌼</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="paper-grain" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="Маленький мир"><span class="wordmark-flower">✿</span> маленький мир</a>
-    <div class="top-actions">
-      <span class="discover-count" id="discoverCount">Найдено: 0 / 6</span>
-      <button class="icon-button" id="soundToggle" type="button" aria-label="Включить звуки" title="Звуки">♫</button>
-      <button class="gift-button" id="giftButton" type="button">Подарок <span>✧</span></button>
-    </div>
-  </header>
+<main id="game" class="game" aria-label="Маленький мир — интерактивная история">
+  <section id="titleScreen" class="title-screen">
+    <div class="title-sun"></div><div class="title-daisies">✿　✿　✿</div>
+    <p class="eyebrow">НЕБОЛЬШАЯ ИСТОРИЯ ДЛЯ ТЕБЯ</p>
+    <h1>Маленький<br><em>мир.</em></h1>
+    <p class="title-copy">Иногда самые уютные места — те, которые кто-то создал специально для тебя.</p>
+    <button id="startGame" class="start-button">Начать историю <span>→</span></button>
+    <div class="title-foot">Лучше всего играть со звуком и в полноэкранном режиме</div>
+  </section>
 
-  <main>
-    <section class="welcome-screen" id="welcomeScreen">
-      <div class="welcome-card">
-        <div class="welcome-flower flower-a">✿</div><div class="welcome-flower flower-b">✿</div>
-        <p class="eyebrow">ОДНА МАЛЕНЬКАЯ ВСЕЛЕННАЯ</p>
-        <h1>Добро пожаловать<br>в <em>маленький мир.</em></h1>
-        <p class="welcome-copy">Здесь можно никуда не спешить, заварить что-нибудь вкусное, послушать музыку и найти несколько маленьких сюрпризов.</p>
-        <button class="main-button" id="enterButton" type="button">Заглянуть внутрь <span>→</span></button>
-        <p class="welcome-note">P.S. Никаких правил. Просто исследуй 🌼</p>
-      </div>
-    </section>
+  <section id="gameScreen" class="game-screen" hidden>
+    <div id="scene" class="scene scene-room">
+      <div class="scene-sky"></div>
+      <svg class="scene-art art-room" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="roomwall" x2="0" y2="1"><stop stop-color="#9d6d50"/><stop offset="1" stop-color="#d5a77e"/></linearGradient>
+          <linearGradient id="roomfloor" x2="0" y2="1"><stop stop-color="#80543a"/><stop offset="1" stop-color="#3d291f"/></linearGradient>
+          <linearGradient id="sunwindow" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset="1" stop-color="#d7a66e"/></linearGradient>
+          <filter id="roomblur"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <rect width="1600" height="900" fill="url(#roomwall)"/>
+        <path d="M0 0H1600V660H0Z" fill="#c18c67" opacity=".3"/>
+        <path d="M0 650H1600V900H0Z" fill="url(#roomfloor)"/>
+        <path d="M0 650H1600" stroke="#573a2b" stroke-width="12"/>
+        <path d="M0 705L1600 850M0 820L900 900M400 650L250 900M1100 650L1290 900" stroke="#e1b78b" stroke-opacity=".13" stroke-width="5"/>
+        <ellipse cx="820" cy="790" rx="520" ry="55" fill="#241711" opacity=".28" filter="url(#roomblur)"/>
+        <!-- left bed -->
+        <path d="M0 555Q180 500 430 560L500 710H0Z" fill="#5a382c"/>
+        <path d="M0 600Q210 540 430 590L490 710H0Z" fill="#d9c0a3"/>
+        <path d="M0 700H520V900H0Z" fill="#80604e"/>
+        <path d="M0 770Q210 730 480 790V900H0Z" fill="#b69a7c"/>
+        <rect x="85" y="550" width="230" height="125" rx="45" fill="#ead9c2" transform="rotate(-8 85 550)"/>
+        <path d="M100 590Q180 560 270 603" fill="none" stroke="#b48b6d" stroke-width="6" opacity=".5"/>
+        <!-- window -->
+        <rect x="1030" y="65" width="450" height="440" rx="8" fill="#573b2b" opacity=".5"/>
+        <rect x="1050" y="45" width="430" height="440" fill="#f3dfbf" stroke="#6b4631" stroke-width="22"/>
+        <rect x="1070" y="65" width="390" height="400" fill="url(#sunwindow)"/>
+        <circle cx="1360" cy="150" r="52" fill="#fff0bc"/>
+        <path d="M1070 320Q1160 240 1260 320T1460 300V465H1070Z" fill="#9b9873"/>
+        <path d="M1070 365Q1170 300 1280 370T1460 350V465H1070Z" fill="#657957"/>
+        <path d="M1265 65V465M1070 260H1460" stroke="#6b4631" stroke-width="20"/>
+        <path d="M1015 25Q1250 -10 1500 25" stroke="#80523a" stroke-width="32" fill="none"/>
+        <path d="M1010 25Q1040 180 1025 510L990 525Q980 220 990 35Z" fill="#a76d4b"/>
+        <path d="M1490 25Q1460 180 1475 510L1510 525Q1520 220 1510 35Z" fill="#a76d4b"/>
+        <!-- bookcase -->
+        <rect x="590" y="90" width="340" height="570" rx="8" fill="#4a3024"/>
+        <rect x="612" y="110" width="296" height="530" fill="#765039"/>
+        <path d="M612 270H908M612 440H908M612 610H908" stroke="#3c281e" stroke-width="17"/>
+        <g stroke="#4a3024" stroke-width="5">
+          <rect x="635" y="150" width="38" height="110" fill="#c18c67"/><rect x="680" y="130" width="50" height="130" fill="#d8b98f"/><rect x="737" y="163" width="42" height="97" fill="#7d8060"/><rect x="785" y="142" width="55" height="118" fill="#a76d4b"/><rect x="847" y="172" width="40" height="88" fill="#d4a66f"/>
+          <rect x="635" y="295" width="45" height="130" fill="#a76d4b"/><rect x="688" y="315" width="40" height="110" fill="#d9c2a2"/><rect x="735" y="290" width="60" height="135" fill="#6d785d"/><rect x="802" y="305" width="37" height="120" fill="#c18c67"/><rect x="846" y="290" width="42" height="135" fill="#b68b69"/>
+          <rect x="635" y="465" width="52" height="130" fill="#d4a66f"/><rect x="696" y="475" width="39" height="120" fill="#98708b"/><rect x="742" y="460" width="45" height="135" fill="#c18c67"/><rect x="795" y="480" width="42" height="115" fill="#71805d"/><rect x="845" y="455" width="42" height="140" fill="#d9c2a2"/>
+        </g>
+        <!-- desk -->
+        <path d="M940 540H1580L1535 610H980Z" fill="#69432e"/>
+        <path d="M990 605L1020 830M1510 605L1485 830" stroke="#573824" stroke-width="36"/>
+        <path d="M1030 575H1510" stroke="#b7835b" stroke-width="10"/>
+        <!-- vase and daisies -->
+        <path d="M1150 545L1158 440M1180 545L1195 450M1210 545L1225 442" stroke="#64794d" stroke-width="7"/>
+        <path d="M1130 550H1240L1225 635H1145Z" fill="#e0c6a5" stroke="#765039" stroke-width="7"/>
+        <g fill="#fff4e2" stroke="#d7b98c" stroke-width="2"><circle cx="1158" cy="432" r="17"/><circle cx="1188" cy="432" r="17"/><circle cx="1173" cy="407" r="17"/><circle cx="1173" cy="457" r="17"/><circle cx="1195" cy="444" r="16"/><circle cx="1225" cy="444" r="16"/><circle cx="1210" cy="420" r="16"/><circle cx="1210" cy="468" r="16"/></g><g fill="#d6a64f"><circle cx="1173" cy="432" r="10"/><circle cx="1210" cy="444" r="9"/></g>
+        <!-- cup -->
+        <path d="M1290 520Q1295 590 1340 590Q1385 590 1390 520Z" fill="#f0dfc8" stroke="#765039" stroke-width="7"/>
+        <path d="M1388 535Q1440 525 1425 565Q1415 580 1390 570" fill="none" stroke="#765039" stroke-width="10"/>
+        <ellipse cx="1340" cy="520" rx="50" ry="12" fill="#6a422c"/>
+        <!-- lamp -->
+        <path d="M250 570L275 380H380L410 570Z" fill="#e0bc89" stroke="#765039" stroke-width="8"/>
+        <path d="M260 380Q325 300 395 380Z" fill="#efd5a8" stroke="#765039" stroke-width="8"/>
+        <path d="M328 380V325" stroke="#765039" stroke-width="8"/>
+        <ellipse cx="325" cy="575" rx="120" ry="18" fill="#f6d69d" opacity=".2" filter="url(#roomblur)"/>
+        <!-- rug -->
+        <ellipse cx="820" cy="815" rx="360" ry="70" fill="#c5a17e" opacity=".65"/>
+        <ellipse cx="820" cy="815" rx="320" ry="52" fill="none" stroke="#f0d7b5" stroke-width="4" stroke-dasharray="8 12" opacity=".65"/>
+        <!-- guitar leaning -->
+        <path d="M520 600Q465 590 455 655Q445 720 500 750Q555 780 580 720Q610 660 560 620Z" fill="#b77b4f" stroke="#573824" stroke-width="9"/>
+        <path d="M520 620Q495 640 510 670Q525 690 545 670Q560 645 540 625Z" fill="#3c281e"/>
+        <path d="M540 625L600 330L635 338L575 650" fill="#9b6949" stroke="#573824" stroke-width="8"/>
+        <path d="M600 330L620 270L655 278L635 338" fill="#805238" stroke="#573824" stroke-width="7"/>
+        <path d="M520 620L555 720M528 618L563 718M536 616L571 716" stroke="#ead7b7" stroke-width="2"/>
+        <!-- plant -->
+        <path d="M90 540Q40 450 90 420Q130 460 90 540M110 545Q155 435 190 460Q175 510 110 545M70 550Q10 505 25 480Q70 485 70 550" fill="#6d8059"/>
+        <path d="M45 550H150L140 650H60Z" fill="#a96f54"/>
+      </svg>
+      <svg class="scene-art art-window" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="skyview" x2="0" y2="1"><stop stop-color="#f6c88c"/><stop offset="1" stop-color="#f5e1b9"/></linearGradient></defs>
+        <rect width="1600" height="900" fill="url(#skyview)"/><circle cx="1230" cy="190" r="90" fill="#fff0bd"/>
+        <path d="M0 600Q200 430 420 580T850 550T1250 530T1600 570V900H0Z" fill="#a8a17b"/>
+        <path d="M0 690Q240 540 470 670T900 650T1300 620T1600 680V900H0Z" fill="#71815f"/>
+        <g fill="#d7b58d"><path d="M100 610V390H250V610Z"/><path d="M300 625V320H480V625Z"/><path d="M520 640V410H700V640Z"/><path d="M1030 600V350H1210V600Z"/><path d="M1280 620V300H1490V620Z"/></g>
+        <g fill="#79513a"><path d="M80 395L175 290L270 395Z"/><path d="M280 325L390 210L500 325Z"/><path d="M500 415L610 300L720 415Z"/><path d="M1010 355L1120 235L1230 355Z"/><path d="M1260 305L1385 175L1510 305Z"/></g>
+        <g fill="#8c6448"><rect x="145" y="455" width="35" height="65"/><rect x="350" y="390" width="45" height="75"/><rect x="570" y="470" width="45" height="65"/><rect x="1090" y="405" width="45" height="70"/><rect x="1350" y="370" width="45" height="85"/></g>
+        <path d="M0 820Q400 720 800 800T1600 780V900H0Z" fill="#53664b"/>
+        <g fill="#fff3df"><circle cx="250" cy="740" r="10"/><circle cx="265" cy="728" r="10"/><circle cx="280" cy="740" r="10"/><circle cx="265" cy="753" r="10"/><circle cx="265" cy="740" r="5"/><circle cx="1310" cy="765" r="10"/><circle cx="1325" cy="753" r="10"/><circle cx="1340" cy="765" r="10"/><circle cx="1325" cy="778" r="10"/><circle cx="1325" cy="765" r="5"/></g>
+      </svg>
+      <svg class="scene-art art-garden" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="gardenSky" x2="0" y2="1"><stop stop-color="#f4c98e"/><stop offset="1" stop-color="#f9e9c9"/></linearGradient></defs>
+        <rect width="1600" height="900" fill="url(#gardenSky)"/><circle cx="1280" cy="160" r="85" fill="#fff0c0"/>
+        <path d="M0 500Q250 350 510 500T1050 480T1600 510V900H0Z" fill="#9a9b70"/><path d="M0 650Q350 480 700 650T1300 620T1600 650V900H0Z" fill="#657b54"/>
+        <path d="M0 770Q450 680 800 760T1600 730V900H0Z" fill="#506c49"/>
+        <g fill="#e8d1ae"><path d="M120 520V300H290V520Z"/><path d="M100 310L205 210L310 310Z"/><path d="M1240 540V270H1460V540Z"/><path d="M1210 285L1350 150L1490 285Z"/></g>
+        <g fill="#8c5c3f"><rect x="185" y="390" width="50" height="130"/><rect x="1325" y="365" width="60" height="175"/></g>
+        <g fill="#f7e9d1"><circle cx="350" cy="680" r="12"/><circle cx="370" cy="665" r="12"/><circle cx="390" cy="680" r="12"/><circle cx="370" cy="700" r="12"/><circle cx="370" cy="680" r="6"/><circle cx="980" cy="740" r="12"/><circle cx="1000" cy="725" r="12"/><circle cx="1020" cy="740" r="12"/><circle cx="1000" cy="760" r="12"/><circle cx="1000" cy="740" r="6"/></g>
+        <path d="M0 865Q400 810 800 860T1600 850" stroke="#c3a47b" stroke-width="30" fill="none"/>
+      </svg>
+      <svg class="scene-art art-cafe" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="parissky" x2="0" y2="1"><stop stop-color="#d99c78"/><stop offset="1" stop-color="#f2d1a5"/></linearGradient></defs>
+        <rect width="1600" height="900" fill="url(#parissky)"/><circle cx="1270" cy="170" r="70" fill="#ffe5ae"/>
+        <path d="M0 600H1600V900H0Z" fill="#8e654d"/>
+        <g fill="#d9b08a" stroke="#75513d" stroke-width="8"><path d="M100 600V300H430V600Z"/><path d="M470 600V220H800V600Z"/><path d="M850 600V330H1180V600Z"/><path d="M1220 600V250H1530V600Z"/></g>
+        <g fill="#684633"><path d="M70 310L260 190L460 310Z"/><path d="M440 230L635 95L830 230Z"/><path d="M820 340L1015 220L1210 340Z"/><path d="M1190 260L1375 130L1560 260Z"/></g>
+        <g fill="#f4d9b7"><rect x="145" y="380" width="85" height="120"/><rect x="285" y="380" width="85" height="120"/><rect x="535" y="315" width="90" height="140"/><rect x="675" y="315" width="90" height="140"/><rect x="925" y="405" width="85" height="120"/><rect x="1060" y="405" width="85" height="120"/><rect x="1290" y="335" width="90" height="135"/><rect x="1420" y="335" width="90" height="135"/></g>
+        <path d="M0 740Q350 700 650 740T1250 730T1600 740V900H0Z" fill="#6c4a39"/>
+        <path d="M80 700H520V760H80Z" fill="#e2c29a"/><path d="M120 760V850M480 760V850" stroke="#4e3327" stroke-width="20"/>
+        <path d="M250 685Q260 630 300 630Q340 630 350 685Z" fill="#fff0d9"/><path d="M335 650Q390 640 380 675Q370 690 345 682" fill="none" stroke="#fff0d9" stroke-width="12"/>
+        <g fill="#fff0d9"><circle cx="920" cy="670" r="10"/><circle cx="940" cy="655" r="10"/><circle cx="960" cy="670" r="10"/><circle cx="940" cy="690" r="10"/><circle cx="940" cy="670" r="5"/></g>
+      </svg>
 
-    <section class="world-screen" id="worldScreen" hidden>
-      <div class="world-heading">
-        <div><p class="eyebrow">ТВОЁ МЕСТО ДЛЯ ПЕРЕДЫШКИ</p><h2>Сегодня можно <em>не спешить.</em></h2></div>
-        <p class="world-hint"><span class="hint-dot"></span> Нажимай на предметы — они не просто для красоты</p>
-      </div>
-      <div class="room-frame" id="roomFrame">
-        <svg class="room-art" viewBox="0 0 1200 720" role="img" aria-label="Уютная нарисованная комната с окном, столом, цветами, проигрывателем, гитарой и чемоданом" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f2dfc4"/><stop offset="1" stop-color="#dfc19e"/></linearGradient>
-            <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b8875f"/><stop offset="1" stop-color="#80563e"/></linearGradient>
-            <linearGradient id="windowGlow" x2="0" y2="1"><stop stop-color="#f7e6bd"/><stop offset="1" stop-color="#d8b27e"/></linearGradient>
-            <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#9b6949"/><stop offset="1" stop-color="#68432f"/></linearGradient>
-            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
-          </defs>
-          <rect width="1200" height="720" fill="url(#wall)"/>
-          <path d="M0 0H1200V525H0Z" fill="#ead5b8"/>
-          <path d="M0 525H1200V720H0Z" fill="url(#floor)"/>
-          <path d="M0 525H1200" stroke="#a77a57" stroke-width="8"/>
-          <path d="M0 560L1200 680M0 640L720 720M380 525L220 720M850 525L1000 720" stroke="#704b37" stroke-opacity=".22" stroke-width="4"/>
-          <ellipse cx="600" cy="650" rx="440" ry="38" fill="#4a3024" opacity=".22" filter="url(#softShadow)"/>
-          <!-- framed print -->
-          <rect x="83" y="95" width="172" height="210" rx="5" fill="#805b42" opacity=".25"/>
-          <rect x="92" y="83" width="160" height="210" rx="3" fill="#f7ead5" stroke="#8e694e" stroke-width="9"/>
-          <rect x="108" y="99" width="128" height="178" fill="#d9c4a4"/>
-          <path d="M120 239Q155 184 177 218T224 202V266H120Z" fill="#9d9872"/>
-          <path d="M126 238Q165 198 180 218T224 198" fill="none" stroke="#718064" stroke-width="4"/>
-          <g fill="#fff7e8"><circle cx="155" cy="153" r="13"/><circle cx="177" cy="153" r="13"/><circle cx="166" cy="136" r="13"/><circle cx="166" cy="170" r="13"/></g><circle cx="166" cy="153" r="7" fill="#d7a94d"/>
-          <!-- window -->
-          <rect x="760" y="65" width="340" height="310" rx="7" fill="#815b40" opacity=".2"/>
-          <rect x="748" y="53" width="340" height="310" rx="4" fill="#f8ead2" stroke="#986c4c" stroke-width="13"/>
-          <rect x="766" y="71" width="304" height="274" fill="url(#windowGlow)"/>
-          <circle cx="1000" cy="126" r="38" fill="#fff0bd" opacity=".9"/>
-          <path d="M766 275Q830 225 887 264T1000 245T1070 260V345H766Z" fill="#9b9b77"/>
-          <path d="M766 304Q850 262 925 296T1070 280V345H766Z" fill="#7f8a69"/>
-          <path d="M918 71V345M766 211H1070" stroke="#986c4c" stroke-width="13"/>
-          <path d="M737 46Q748 31 764 48L764 375Q748 389 737 373ZM1087 46Q1100 31 1115 48V373Q1100 389 1087 375Z" fill="#b87955"/>
-          <path d="M735 44Q925 8 1118 44" fill="none" stroke="#a76d4b" stroke-width="15"/>
-          <!-- shelf -->
-          <rect x="75" y="355" width="330" height="18" rx="4" fill="#8a5c3f"/>
-          <rect x="92" y="373" width="14" height="110" fill="#8a5c3f"/><rect x="375" y="373" width="14" height="110" fill="#8a5c3f"/>
-          <g stroke="#68462f" stroke-width="3">
-            <rect x="112" y="284" width="43" height="70" rx="3" fill="#a96f54"/><rect x="160" y="270" width="36" height="84" rx="3" fill="#d5b17c"/><rect x="201" y="295" width="48" height="59" rx="3" fill="#78836b"/><rect x="254" y="278" width="38" height="76" rx="3" fill="#9d7a9a"/><rect x="299" y="289" width="49" height="65" rx="3" fill="#d4a36f"/>
-          </g>
-          <g fill="#f0ddbd" opacity=".7"><path d="M122 299h23M122 307h23M170 287h16M170 295h16M211 309h28M264 293h18M309 304h28"/></g>
-          <rect x="75" y="484" width="330" height="13" rx="3" fill="#9b6949"/>
-          <!-- desk -->
-          <ellipse cx="645" cy="545" rx="270" ry="28" fill="#4c3225" opacity=".22" filter="url(#softShadow)"/>
-          <path d="M430 426H850L825 465H455Z" fill="#b17c55" stroke="#704832" stroke-width="5"/>
-          <path d="M455 463L476 624M825 463L802 624" stroke="#704832" stroke-width="20"/>
-          <path d="M475 482H806" stroke="#c28c60" stroke-width="8"/>
-          <!-- lamp -->
-          <path d="M528 422L555 310L610 310L636 422Z" fill="#d4a86e" stroke="#8c6448" stroke-width="5"/>
-          <path d="M550 310Q581 270 615 310Z" fill="#e9c88f" stroke="#8c6448" stroke-width="5"/>
-          <path d="M582 310V280" stroke="#8c6448" stroke-width="6"/>
-          <ellipse cx="582" cy="430" rx="68" ry="10" fill="#f5dba4" opacity=".2"/>
-          <!-- tea -->
-          <ellipse cx="700" cy="426" rx="47" ry="12" fill="#704a34" opacity=".25"/>
-          <path d="M663 378Q668 431 701 431Q734 431 739 378Z" fill="#f5e5ce" stroke="#936d50" stroke-width="5"/>
-          <path d="M738 390Q781 382 767 414Q758 428 739 418" fill="none" stroke="#936d50" stroke-width="7"/>
-          <ellipse cx="701" cy="379" rx="38" ry="9" fill="#6b422d"/>
-          <path d="M684 363Q674 347 690 335M710 363Q724 344 712 327" fill="none" stroke="#fff4dd" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-          <!-- flowers -->
-          <path d="M792 379L792 315M812 381L817 323M773 382L765 330" stroke="#667b50" stroke-width="5"/>
-          <path d="M760 385Q744 354 772 353Q785 369 760 385M810 376Q837 350 842 376Q827 392 810 376" fill="#799065"/>
-          <path d="M755 389H830L820 427H766Z" fill="#d7bca0" stroke="#906b51" stroke-width="4"/>
-          <g fill="#fff9ed" stroke="#d4b98e" stroke-width="1"><circle cx="765" cy="314" r="10"/><circle cx="784" cy="314" r="10"/><circle cx="775" cy="299" r="10"/><circle cx="775" cy="329" r="10"/><circle cx="817" cy="305" r="10"/><circle cx="835" cy="305" r="10"/><circle cx="826" cy="290" r="10"/><circle cx="826" cy="320" r="10"/></g><g fill="#d5a74d"><circle cx="775" cy="314" r="6"/><circle cx="826" cy="305" r="6"/></g>
-          <!-- rug -->
-          <ellipse cx="600" cy="650" rx="360" ry="54" fill="#d4b18a" opacity=".8"/>
-          <ellipse cx="600" cy="650" rx="320" ry="39" fill="none" stroke="#9e7654" stroke-width="3" stroke-dasharray="7 9"/>
-          <!-- guitar -->
-          <path d="M1002 440Q964 430 957 467Q947 505 976 523Q1000 539 1020 511Q1041 482 1022 458Z" fill="#b77b4f" stroke="#71482f" stroke-width="5"/>
-          <path d="M1001 454Q987 463 994 478Q1000 492 1013 481Q1023 468 1010 458Z" fill="#4e3327"/>
-          <path d="M1005 455L1040 329L1059 333L1021 462" fill="#9b6949" stroke="#71482f" stroke-width="5"/>
-          <path d="M1040 330L1054 284L1070 289L1059 334" fill="#8a5b3e" stroke="#71482f" stroke-width="4"/>
-          <path d="M1005 454L1020 483M1009 455L1024 484M1013 456L1028 485" stroke="#f0d7ae" stroke-width="1.5"/>
-          <!-- suitcase -->
-          <rect x="105" y="548" width="185" height="112" rx="13" fill="#9b6849" stroke="#70482f" stroke-width="6"/>
-          <path d="M158 547V528Q158 515 171 515H222Q235 515 235 528V547" fill="none" stroke="#70482f" stroke-width="10"/>
-          <path d="M133 558V650M262 558V650" stroke="#d5a77c" stroke-width="4"/>
-          <rect x="180" y="590" width="38" height="25" rx="4" fill="#d8bd8e"/>
-          <path d="M190 603h18" stroke="#80563e" stroke-width="3"/>
-          <!-- small cat-like cushion -->
-          <ellipse cx="925" cy="618" rx="65" ry="32" fill="#c6a27e"/>
-          <path d="M875 604L885 576L906 596Q925 584 946 596L966 576L976 607" fill="#c6a27e" stroke="#916a4c" stroke-width="4"/>
-          <path d="M900 617h2M947 617h2" stroke="#684632" stroke-width="5" stroke-linecap="round"/>
-          <path d="M919 628Q925 633 931 628" fill="none" stroke="#684632" stroke-width="3"/>
+      <div class="scene-tint"></div>
+      <div class="scene-location" id="locationLabel">КОМНАТА · 16:40</div>
+      <button class="scene-hotspot hotspot-window" data-action="window" aria-label="Подойти к окну"><span>Окно</span></button>
+      <button class="scene-hotspot hotspot-tea" data-action="tea" aria-label="Подойти к чайному столику"><span>Чай</span></button>
+      <button class="scene-hotspot hotspot-books" data-action="books" aria-label="Подойти к книжной полке"><span>Книги</span></button>
+      <button class="scene-hotspot hotspot-flowers" data-action="flowers" aria-label="Подойти к ромашкам"><span>Ромашки</span></button>
+      <button class="scene-hotspot hotspot-guitar" data-action="guitar" aria-label="Подойти к гитаре"><span>Гитара</span></button>
+      <button class="scene-hotspot hotspot-suitcase" data-action="travel" aria-label="Открыть чемодан"><span>Чемодан</span></button>
+      <div class="character" id="character" aria-label="Персонаж">
+        <svg viewBox="0 0 220 430" role="img" aria-label="Персонаж маленького мира">
+          <ellipse cx="110" cy="414" rx="67" ry="12" fill="#281911" opacity=".25"/>
+          <path class="char-hair-back" d="M49 103Q45 18 111 17Q184 18 177 112L170 235Q160 270 145 277H68Q49 246 48 198Z" fill="#4b3027"/>
+          <path d="M65 190Q34 232 48 344L72 395H151L174 344Q186 236 151 190Z" fill="#9b765e"/>
+          <path d="M70 205Q110 235 151 205L165 370H57Z" fill="#e4d1b8"/>
+          <path d="M77 215L110 250L143 215L155 370H65Z" fill="#a66f50"/>
+          <path d="M80 357L74 407H101L110 359M140 357L147 407H120L110 359" fill="#56382b"/>
+          <path d="M74 402H103L107 418H66Q62 411 74 402M118 402H147L156 418H114Z" fill="#4a3024"/>
+          <ellipse cx="110" cy="113" rx="58" ry="70" fill="#f0cba9"/>
+          <path d="M51 111Q35 38 102 26Q173 14 173 98Q151 73 135 58Q104 91 51 111Z" fill="#56372b"/>
+          <path d="M53 94Q36 155 63 179L72 132M166 90Q185 151 156 185L150 129" fill="#56372b"/>
+          <path d="M85 120Q94 128 101 120M121 120Q130 128 138 120" stroke="#58382d" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M104 146Q112 152 119 146" stroke="#b97869" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="77" cy="143" r="10" fill="#e8a18e" opacity=".45"/><circle cx="145" cy="143" r="10" fill="#e8a18e" opacity=".45"/>
+          <path d="M65 204Q43 220 41 270L28 324Q25 345 43 347Q59 348 65 326L88 259M154 204Q179 225 180 270L193 324Q196 345 178 347Q162 348 156 326L132 259" fill="none" stroke="#f0cba9" stroke-width="24" stroke-linecap="round"/>
         </svg>
-        <button class="hotspot spot-books" data-item="books" aria-label="Исследовать книжную полку"><span>Книги</span><i>✧</i></button>
-        <button class="hotspot spot-window" data-item="window" aria-label="Посмотреть в окно"><span>Окно</span><i>✧</i></button>
-        <button class="hotspot spot-tea" data-item="tea" aria-label="Приготовить напиток"><span>Чайная пауза</span><i>✧</i></button>
-        <button class="hotspot spot-flowers" data-item="flowers" aria-label="Посмотреть ромашки"><span>Ромашки</span><i>✧</i></button>
-        <button class="hotspot spot-guitar" data-item="guitar" aria-label="Попробовать гитару"><span>Гитара</span><i>✧</i></button>
-        <button class="hotspot spot-suitcase" data-item="suitcase" aria-label="Открыть чемодан"><span>Куда-то поедем?</span><i>✧</i></button>
-        <div class="room-caption"><span>✿</span> уютное место, где можно задержаться <span>✿</span></div>
       </div>
-      <div class="mobile-instructions">Подсказка: предметы можно нажимать. Попробуй заглянуть в каждый уголок.</div>
-      <div class="activity-strip">
-        <div><span class="strip-icon">☼</span><span><b>Настроение комнаты</b><small id="moodLabel">Тёплый солнечный день</small></span></div>
-        <button class="small-button" id="moodButton" type="button">Изменить атмосферу</button>
+      <div class="foreground-vignette"></div>
+    </div>
+
+    <header class="hud">
+      <div class="hud-brand"><span>✿</span> маленький мир</div>
+      <div class="hud-controls">
+        <button id="soundButton" class="hud-button" aria-label="Звук">♫</button>
+        <button id="fullscreenButton" class="hud-button" aria-label="Полный экран">⛶</button>
+        <button id="giftButton" class="hud-button gift-hud" aria-label="Открыть письмо">✉</button>
       </div>
-      <div class="bottom-note">Сделано с теплом, щепоткой юмора и подозрительно большим количеством ромашек.</div>
-    </section>
-  </main>
+    </header>
 
-  <div class="panel-backdrop" id="panelBackdrop" hidden>
-    <section class="interaction-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-      <button class="panel-close" id="panelClose" type="button" aria-label="Закрыть">×</button>
-      <div class="panel-illustration" id="panelIllustration">✿</div>
-      <p class="eyebrow" id="panelEyebrow">МАЛЕНЬКАЯ НАХОДКА</p>
-      <h2 id="panelTitle">Привет!</h2>
-      <div class="panel-body" id="panelBody"></div>
-      <div class="panel-actions" id="panelActions"></div>
-    </section>
-  </div>
+    <nav id="sceneMenu" class="scene-menu" aria-label="Локации">
+      <button data-go="room" class="menu-pill active">Комната</button>
+      <button data-go="garden" class="menu-pill">Сад</button>
+      <button data-go="cafe" class="menu-pill">Кафе</button>
+    </nav>
 
-  <div class="gift-backdrop" id="giftBackdrop" hidden>
-    <section class="gift-card" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
-      <button class="panel-close" id="giftClose" type="button" aria-label="Закрыть">×</button>
-      <div class="envelope-art">✉</div>
-      <p class="eyebrow">НЕБОЛЬШОЕ ПОСЛАНИЕ</p>
-      <h2 id="giftTitle">Для тебя 🌼</h2>
-      <div class="letter-copy">
-        <p>Я хотел сделать тебе что-нибудь не совсем обычное — не очередную картинку и не стандартное поздравление.</p>
-        <p>Поэтому здесь появился маленький мир, в котором есть немного уюта, музыки, ромашек и деталей, которые напомнили мне о наших разговорах.</p>
-        <p>Надеюсь, он подарит тебе хорошее настроение хотя бы на несколько минут. А если улыбнёшься — значит, всё было не зря :)</p>
-        <p class="letter-sign">От Дани, с теплом ✿</p>
+    <div id="choiceLayer" class="choice-layer" aria-live="polite"></div>
+
+    <section class="subtitle-area" aria-live="polite">
+      <div class="subtitle-card">
+        <div class="speaker-line"><span id="speakerName">Рассказчик</span><span id="sceneProgress">Глава 1 · Тихий вечер</span></div>
+        <p id="subtitleText">В комнате тихо. Солнечный свет медленно ползёт по полу, а на столе остывает чай.</p>
+        <div class="subtitle-bottom"><span class="subtitle-hint">Нажми на предмет или продолжи историю</span><button id="nextLine" class="next-line" aria-label="Далее">▼</button></div>
       </div>
-      <button class="main-button gift-done" id="giftDone" type="button">Вернуться в свой маленький мир</button>
     </section>
-  </div>
+    <button id="returnRoom" class="return-room" hidden>← В комнату</button>
+    <div id="toast" class="game-toast" role="status"></div>
+  </section>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+  <section id="giftScene" class="gift-scene" hidden>
+    <div class="gift-paper"><div class="gift-flower">✿</div><p class="eyebrow">НЕБОЛЬШОЕ ПОСЛАНИЕ</p><h2>Для тебя.</h2>
+      <p>Я хотел сделать тебе что-нибудь не совсем обычное — не очередную картинку и не стандартное поздравление.</p>
+      <p>Поэтому здесь появился маленький мир, в котором есть немного уюта, музыки, ромашек и деталей, которые напомнили мне о наших разговорах.</p>
+      <p>Надеюсь, он подарит тебе хорошее настроение хотя бы на несколько минут. А если улыбнёшься — значит, всё было не зря :)</p>
+      <p class="gift-sign">От Дани, с теплом 🌼</p>
+      <button id="closeGift" class="start-button">Вернуться в историю</button>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body></html>
